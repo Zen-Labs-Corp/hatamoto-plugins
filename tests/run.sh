@@ -3,6 +3,9 @@ export LC_ALL=C.UTF-8
 # Self-test for scripts/validate-manifest.sh (offline, no --remote).
 set -u
 cd "$(dirname "$0")/.."
+# jsonschema at the version pinned in tests/requirements.txt (a venv in the user cache dir if needed).
+. tests/lib-venv.sh || exit 1
+hp_schema_env || exit 1
 v=scripts/validate-manifest.sh
 f=tests/fixtures
 pass=0
@@ -185,9 +188,10 @@ done
 # The mutation is jq program text from this file (never from a manifest); long values come from jq.
 abfile() { mkdir -p "$tmp/ab"; jq "$1" "$f/good.json" > "$tmp/ab/good.json"; }
 
-# manifests/schema.json agrees on the same cases. Needs python3 jsonschema; a missing
-# module fails the suite unless SCHEMA_TESTS_ALLOW_SKIP=1.
-if python3 -c 'import jsonschema' >/dev/null 2>&1; then
+# manifests/schema.json agrees on the same cases.
+# Needs python3 jsonschema at the pinned version (tests/lib-venv.sh provides it); unavailable fails
+# the suite unless SCHEMA_TESTS_ALLOW_SKIP=1.
+if [ "${HP_SCHEMA_OK:-0}" = 1 ]; then
   sv() { python3 - "$1" <<'PY'
 import json, sys, jsonschema
 s = json.load(open("manifests/schema.json"))
@@ -227,9 +231,9 @@ PY
   abfile '.about = ([range(1500)|"x"]|join(""))'; sc accept "1500-character about" "$tmp/ab/good.json"
   abfile '.features = [range(8)|"item \(.)"]'; sc accept "8 features" "$tmp/ab/good.json"
 elif [ "${SCHEMA_TESTS_ALLOW_SKIP:-}" = 1 ]; then
-  echo "skip schema tests: python3 jsonschema not found (SCHEMA_TESTS_ALLOW_SKIP=1)"
+  echo "skip schema tests: jsonschema==${HP_SCHEMA_PIN:-?} unavailable (SCHEMA_TESTS_ALLOW_SKIP=1)"
 else
-  no "schema tests need python3 jsonschema (set SCHEMA_TESTS_ALLOW_SKIP=1 to skip)"
+  no "schema tests need python3 jsonschema==${HP_SCHEMA_PIN:-?} (set SCHEMA_TESTS_ALLOW_SKIP=1 to skip)"
 fi
 
 # archive_grant must be JSON true; every allowlisted license is accepted.
