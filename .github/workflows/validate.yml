@@ -43,7 +43,7 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - name: Install jsonschema for the schema parity tests
-        run: python3 -m pip install --user 'jsonschema==4.23.0'
+        run: python3 -m pip install --user -r tests/requirements.txt
       - name: Self-test the validator
         run: bash tests/run.sh
       - name: Self-test the theme validator
