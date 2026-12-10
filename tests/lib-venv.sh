@@ -23,12 +23,37 @@ hp_schema_fail() { # <reason>: one message; returns 0 only when skipping is allo
   return 1
 }
 
+hp_tail() { sed 's/^/         /' "$1" | tail -n 5 >&2; }
+
+# Builds the venv in a temp dir next to <venv>, then renames it into place, so parallel first runs
+# never touch each other's venv. A run that loses the race uses the winner's venv.
+hp_make_venv() { # <venv> <pin>: returns 0 when <venv> has the pin (message printed otherwise)
+  local venv=$1 pin=$2 tmp log
+  mkdir -p "${venv%/*}" 2>/dev/null && tmp=$(mktemp -d "$venv.tmp.XXXXXX" 2>/dev/null) \
+    || { hp_schema_fail "cannot create a directory next to $venv"; return; }
+  log=$tmp/log
+  if ! python3 -m venv "$tmp/v" >"$log" 2>&1; then
+    echo "tests: 'python3 -m venv' failed:" >&2; hp_tail "$log"; rm -rf "$tmp"
+    hp_schema_fail "venv creation failed; on Debian/Ubuntu install the python3-venv package"; return
+  fi
+  if ! "$tmp/v/bin/python3" -m pip install -q --disable-pip-version-check "jsonschema==$pin" >"$log" 2>&1; then
+    echo "tests: pip install jsonschema==$pin failed:" >&2; hp_tail "$log"; rm -rf "$tmp"
+    hp_schema_fail "pip install failed"; return
+  fi
+  if ! hp_has_pin "$tmp/v/bin/python3" "$pin"; then rm -rf "$tmp"; hp_schema_fail "installed jsonschema is not $pin"; return; fi
+  [ -e "$venv" ] && ! hp_has_pin "$venv/bin/python3" "$pin" && mv "$venv" "$tmp/stale" 2>/dev/null
+  if [ ! -e "$venv" ]; then mv -T "$tmp/v" "$venv" 2>/dev/null || mv "$tmp/v" "$venv" 2>/dev/null; fi
+  rm -rf "$tmp"
+  hp_has_pin "$venv/bin/python3" "$pin" || { hp_schema_fail "could not install the venv at $venv"; return; }
+}
+
 hp_schema_env() {
   local req=tests/requirements.txt pin venv cache shown
   if [ "${HP_SCHEMA_OK:-}" = 1 ] && hp_has_pin python3 "${HP_SCHEMA_PIN:-}"; then return 0; fi
   if [ "${HP_SCHEMA_OK:-}" = 0 ] && [ "${SCHEMA_TESTS_ALLOW_SKIP:-}" = 1 ]; then return 0; fi # parent already decided to skip
   HP_SCHEMA_OK=0; export HP_SCHEMA_OK
   pin=$(sed -n 's/^jsonschema==\([0-9][0-9.]*\)[[:space:]]*$/\1/p' "$req" 2>/dev/null | head -n 1)
+  [[ $pin =~ ^[0-9]+(\.[0-9]+)*$ ]] || pin=
   if [ -z "$pin" ]; then hp_schema_fail "cannot read the jsonschema pin from $req"; return; fi
   HP_SCHEMA_PIN=$pin; export HP_SCHEMA_PIN
   if hp_has_pin python3 "$pin"; then HP_SCHEMA_OK=1; return 0; fi
@@ -37,11 +62,8 @@ hp_schema_env() {
   venv=$cache/hatamoto-plugins-tests/venv
   if ! hp_has_pin "$venv/bin/python3" "$pin"; then
     shown=${venv/#"${HOME:-/nonexistent}"/\~}
-    echo "tests: jsonschema $pin not found, creating $shown (pip install -r $req)" >&2
-    if ! { python3 -m venv --clear "$venv" && "$venv/bin/python3" -m pip install -q --disable-pip-version-check -r "$req"; } >/dev/null 2>&1 \
-       || ! hp_has_pin "$venv/bin/python3" "$pin"; then
-      hp_schema_fail "pip install -r $req failed"; return
-    fi
+    echo "tests: jsonschema $pin not found, creating $shown (pip install jsonschema==$pin)" >&2
+    hp_make_venv "$venv" "$pin" || return
   fi
   PATH=$venv/bin:$PATH; export PATH
   HP_SCHEMA_OK=1
