@@ -4,6 +4,9 @@
 set -u
 export LC_ALL=C.UTF-8
 cd "$(dirname "$0")/.."
+# jsonschema at the version pinned in tests/requirements.txt (a venv in the user cache dir if needed).
+. tests/lib-venv.sh || exit 1
+hp_schema_env || exit 1
 v=scripts/validate-theme-manifest.sh
 f=tests/fixtures/themes
 pass=0
@@ -260,31 +263,35 @@ if [ -n "$(arr scripts/validate-theme-manifest.sh)" ] && [ "$(arr scripts/valida
 
 # --remote against local sources (offline).
 export HATAMOTO_ALLOW_FILE_REPOS=1 HATAMOTO_ALLOW_FILE_ARCHIVES=1
-png=$(printf 'x%.0s' $(seq 1 100))
-mk_repo() { # <dir> <with-screenshot 0|1> <theme name>
+# A valid 640x360 PNG (107 bytes), so a theme built here also passes the Go-backed check.
+shot_b64='iVBORw0KGgoAAAANSUhEUgAAAoAAAAFoAQAAAADvSXf8AAAAMklEQVR42u3BAQ0AAADCoPdP7ewBFAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA3cegAATDOVLsAAAAASUVORK5CYII='
+mk_repo() { # <dir> <screenshot: png|junk|none> <theme name> [version; "" = no version key, default 1.0.0]
   mkdir -p "$1/assets"
-  printf '{"name":"%s","screenshot":"assets/s.png"}' "$3" > "$1/theme.json"
-  [ "$2" = 0 ] || printf '%s' "$png" > "$1/assets/s.png"
+  jq -nc --arg n "$3" --arg v "${4-1.0.0}" '{name:$n,screenshot:"assets/s.png"} + (if $v == "" then {} else {version:$v} end)' > "$1/theme.json"
+  case $2 in
+    png) printf '%s' "$shot_b64" | base64 -d > "$1/assets/s.png" ;;
+    junk) printf 'x%.0s' $(seq 1 100) > "$1/assets/s.png" ;;
+  esac
   git -C "$1" init -q
   git -C "$1" add -A
-  git -C "$1" -c user.name=t -c user.email=t@example.com commit -q -m init
+  git -C "$1" -c user.name=t -c user.email=t@example.com -c commit.gpgsign=false commit -q -m init
 }
 remote_manifest() { # <name> <jq-args...>: manifest at $tmp/rm/manifests/themes/<name>.json
   local n=$1; shift
   mkdir -p "$tmp/rm/manifests/themes"
   jq -n "$@" --arg n "$n" '{name:$n,author:"tanaka",license:"MIT",archive_grant:true} + $extra' > "$tmp/rm/manifests/themes/$n.json"
 }
-mk_repo "$tmp/zenlabscorp/src-ok" 1 remok
+mk_repo "$tmp/zenlabscorp/src-ok" png remok
 sha=$(git -C "$tmp/zenlabscorp/src-ok" rev-parse HEAD)
 remote_manifest remok --argjson extra "{\"repo\":\"file://$tmp/zenlabscorp/src-ok\",\"commit\":\"$sha\"}"
 if "$v" "$tmp/rm/manifests/themes/remok.json" --remote >/dev/null 2>&1; then ok "remote git accepted"; else no "remote git accepted"; fi
-mk_repo "$tmp/zenlabscorp/src-noshot" 0 remnoshot
+mk_repo "$tmp/zenlabscorp/src-noshot" none remnoshot
 sha=$(git -C "$tmp/zenlabscorp/src-noshot" rev-parse HEAD)
 remote_manifest remnoshot --argjson extra "{\"repo\":\"file://$tmp/zenlabscorp/src-noshot\",\"commit\":\"$sha\"}"
 if err=$("$v" "$tmp/rm/manifests/themes/remnoshot.json" --remote 2>&1 >/dev/null); then no "remote git missing screenshot rejected"
 elif [[ $err == *"screenshot"*"not found"* ]]; then ok "remote git missing screenshot rejected"
 else no "remote git missing screenshot: $err"; fi
-mk_repo "$tmp/zenlabscorp/src-name" 1 other
+mk_repo "$tmp/zenlabscorp/src-name" png other
 sha=$(git -C "$tmp/zenlabscorp/src-name" rev-parse HEAD)
 remote_manifest remname --argjson extra "{\"repo\":\"file://$tmp/zenlabscorp/src-name\",\"commit\":\"$sha\"}"
 if err=$("$v" "$tmp/rm/manifests/themes/remname.json" --remote 2>&1 >/dev/null); then no "remote git name mismatch rejected"
@@ -296,18 +303,31 @@ remote_manifest remzip --argjson extra '{"archive":"file:///nonexistent/remzip.z
 if err=$("$v" "$tmp/rm/manifests/themes/remzip.json" --remote 2>&1 >/dev/null); then no "remote archive source rejected"
 elif [[ $err == *"archive sources are not listed here"* && $err != *"cannot download"* ]]; then ok "remote archive source rejected"
 else no "remote archive source: $err"; fi
-unset HATAMOTO_ALLOW_FILE_REPOS HATAMOTO_ALLOW_FILE_ARCHIVES
-
-# The Go-backed validator runs only when the real binary is available.
+# The Go-backed validator runs only when HATAMOTO_BIN is set. `theme check --help` exits 1 by design
+# (Go flag package), so availability is judged by its usage text.
 if [ -n "${HATAMOTO_BIN:-}" ]; then
-  if "$HATAMOTO_BIN" theme check --help >/dev/null 2>&1; then ok "HATAMOTO_BIN theme check available"; else no "HATAMOTO_BIN theme check available"; fi
+  if "$HATAMOTO_BIN" theme check --help 2>&1 | grep -q -- '-expect-name'; then ok "HATAMOTO_BIN theme check available"; else no "HATAMOTO_BIN theme check available"; fi
+  if "$v" "$tmp/rm/manifests/themes/remok.json" --remote >/dev/null 2>&1; then ok "remote git accepted (Go-backed: theme check --registry)"; else no "remote git accepted (Go-backed: theme check --registry)"; fi
+  go_reject() { # <label> <repo dir> <screenshot png|junk> <version> <stderr substring>
+    local n=remgo sha err
+    mk_repo "$2" "$3" "$n" "$4"; sha=$(git -C "$2" rev-parse HEAD)
+    remote_manifest "$n" --argjson extra "{\"repo\":\"file://$2\",\"commit\":\"$sha\"}"
+    if env -u HATAMOTO_BIN "$v" "$tmp/rm/manifests/themes/$n.json" --remote >/dev/null 2>&1; then ok "shell validator alone accepts: $1"; else no "shell validator alone accepts: $1"; fi
+    if err=$("$v" "$tmp/rm/manifests/themes/$n.json" --remote 2>&1); then no "theme check rejects $1 (exit 0)"
+    elif [[ $err == *"$5"* ]]; then ok "theme check rejects $1"
+    else no "theme check rejects $1: $err"; fi
+  }
+  go_reject "a theme.json without version" "$tmp/zenlabscorp/src-nover" png "" "is not semver"
+  go_reject "a screenshot that is not an image" "$tmp/zenlabscorp/src-junk" junk 1.0.0 "not a readable image"
 else
   echo "SKIP Go-backed theme check (HATAMOTO_BIN not set)"
 fi
+unset HATAMOTO_ALLOW_FILE_REPOS HATAMOTO_ALLOW_FILE_ARCHIVES
 
-# schemas/theme-manifest.schema.json agrees with the validator. Needs python3 jsonschema;
-# a missing module fails the suite unless SCHEMA_TESTS_ALLOW_SKIP=1.
-if python3 -c 'import jsonschema' >/dev/null 2>&1; then
+# schemas/theme-manifest.schema.json agrees with the validator.
+# Needs python3 jsonschema at the pinned version (tests/lib-venv.sh provides it); unavailable fails
+# the suite unless SCHEMA_TESTS_ALLOW_SKIP=1.
+if [ "${HP_SCHEMA_OK:-0}" = 1 ]; then
   sv() { python3 - "$1" <<'PY'
 import json, sys, jsonschema
 s = json.load(open("schemas/theme-manifest.schema.json"))
@@ -348,9 +368,9 @@ PY
     smut "about/features: $c" reject "$c"
   done
 elif [ "${SCHEMA_TESTS_ALLOW_SKIP:-}" = 1 ]; then
-  echo "skip schema tests: python3 jsonschema not found (SCHEMA_TESTS_ALLOW_SKIP=1)"
+  echo "skip schema tests: jsonschema==${HP_SCHEMA_PIN:-?} unavailable (SCHEMA_TESTS_ALLOW_SKIP=1)"
 else
-  no "schema tests need python3 jsonschema (set SCHEMA_TESTS_ALLOW_SKIP=1 to skip)"
+  no "schema tests need python3 jsonschema==${HP_SCHEMA_PIN:-?} (set SCHEMA_TESTS_ALLOW_SKIP=1 to skip)"
 fi
 
 echo "$pass passed, $failed failed"

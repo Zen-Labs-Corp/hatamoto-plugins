@@ -4,6 +4,9 @@
 set -u
 export LC_ALL=C.UTF-8
 cd "$(dirname "$0")/.."
+# jsonschema at the version pinned in tests/requirements.txt (a venv in the user cache dir if needed).
+. tests/lib-venv.sh || exit 1
+hp_schema_env || exit 1
 v=scripts/validate-kit-manifest.sh
 f=tests/fixtures/kits
 pass=0
@@ -323,9 +326,10 @@ else
 fi
 unset HATAMOTO_ALLOW_FILE_REPOS
 
-# schemas/kit-manifest.schema.json agrees with the validator. Needs python3 jsonschema;
-# a missing module fails the suite unless SCHEMA_TESTS_ALLOW_SKIP=1.
-if python3 -c 'import jsonschema' >/dev/null 2>&1; then
+# schemas/kit-manifest.schema.json agrees with the validator.
+# Needs python3 jsonschema at the pinned version (tests/lib-venv.sh provides it); unavailable fails
+# the suite unless SCHEMA_TESTS_ALLOW_SKIP=1.
+if [ "${HP_SCHEMA_OK:-0}" = 1 ]; then
   sv() { python3 - "$1" <<'PY'
 import json, sys, jsonschema
 s = json.load(open("schemas/kit-manifest.schema.json"))
@@ -374,9 +378,9 @@ PY
     smut "about/features: $c" reject "$c"
   done
 elif [ "${SCHEMA_TESTS_ALLOW_SKIP:-}" = 1 ]; then
-  echo "skip schema tests: python3 jsonschema not found (SCHEMA_TESTS_ALLOW_SKIP=1)"
+  echo "skip schema tests: jsonschema==${HP_SCHEMA_PIN:-?} unavailable (SCHEMA_TESTS_ALLOW_SKIP=1)"
 else
-  no "schema tests need python3 jsonschema==4.23.0 (set SCHEMA_TESTS_ALLOW_SKIP=1 to skip)"
+  no "schema tests need python3 jsonschema==${HP_SCHEMA_PIN:-?} (set SCHEMA_TESTS_ALLOW_SKIP=1 to skip)"
 fi
 
 echo "$pass passed, $failed failed"

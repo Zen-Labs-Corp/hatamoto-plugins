@@ -50,6 +50,8 @@ scripts/validate-theme-manifest.sh manifests/themes/hanshi.json --remote
 scripts/validate-kit-manifest.sh manifests/kits/<name>.json --remote
 ```
 
+The schema parity tests need `jsonschema` at the version in `tests/requirements.txt`. If `python3` does not have it, the first run creates a venv in `~/.cache/hatamoto-plugins-tests/venv` (network needed once; `SCHEMA_TESTS_ALLOW_SKIP=1` skips those tests offline). Set `HATAMOTO_BIN` to a built `hatamoto` binary to also run the Go-backed `theme check` and `kit check` cases (in hatamoto-themes, `scripts/hatamoto-bin.sh` prints the path of the binary it pins).
+
 ## Maintainer setup for the mirror
 
 `.github/workflows/mirror.yml` needs this once:
