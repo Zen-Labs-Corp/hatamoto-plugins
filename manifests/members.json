@@ -1,7 +1,7 @@
 {
   "name": "members",
   "repo": "https://github.com/Zen-Labs-Corp/hatamoto-first-party",
-  "commit": "dded4c9284dc35da49ab7f56a236baf82851eab9",
+  "commit": "b70d52c80907ac1478c23982bad74c8c55b52382",
   "subdir": "plugins/members",
   "title": "Members and newsletters",
   "about": "Turns readers into members. Visitors sign up with their email address and a recorded consent, then sign in with a single-use link, with no password. The owner can add paid tiers billed monthly or yearly through Stripe Checkout and keep posts for members or for paying subscribers.\nA post can go out as an email through Postmark, Amazon SES, Mailgun or the site's own mail. The Members tab has search, labels, complimentary plans, CSV export and an import with a dry run first. A dashboard shows growth, paid members and churn.\nRequires Hatamoto v1.5.1 or later, the first core that holds back members-only posts. Members can download their own data and the owner can erase a member. Inactive unsubscribed members are deleted after 24 months by default. Reader data is never sold.",
