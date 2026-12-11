@@ -1,7 +1,7 @@
 {
   "name": "cart",
   "repo": "https://github.com/Zen-Labs-Corp/hatamoto-first-party",
-  "commit": "906797399327306d6804759caa5e3ecde61e36c9",
+  "commit": "4f4484fd889ce53bc66ec3ab9df99079be97271d",
   "subdir": "plugins/cart",
   "title": "Shop with cart and Stripe Checkout",
   "about": "Sells the products of a small shop from your own site. Product pages get a buy box with variants and live stock, buyers fill a cart, choose delivery or collection and pay with Stripe Checkout. Stock is held while the buyer pays.\nThe Shop page in the admin lists orders to pack, to collect and shipped, prints packing slips, marks orders shipped with a tracking link, refunds in full or in part through Stripe, corrects stock and sets delivery zones, rates and up to 3 pickup places. The owner gets new order and low-stock emails; buyers get a confirmation and an order page.\nProduct pages carry Product structured data, the page builder gets a products source for cards, and a product feed for free shopping listings is served at /p/cart/feed.xml. For EU shops buyers can withdraw from the contract on the order page.\nPermissions: read product entries and their categories, read its own settings, call only api.stripe.com, send order emails, answer the page builder's products source, keep carts and orders in the plugin's own tables, and write failure lines to the host log.\nData kept: carts are removed 30 days after their last change. Orders keep the buyer's name, email, phone and address for 6 years by default (1 to 12), then those are cleared and the lines and amounts stay. Card data stays at Stripe.\nLimits: the product type comes from a kit such as retail, locale-prefixed product addresses get no buy box, and refunds made in the Stripe dashboard are not mirrored.",
