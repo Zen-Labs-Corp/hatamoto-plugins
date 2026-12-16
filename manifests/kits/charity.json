@@ -1,0 +1,19 @@
+{
+  "name": "charity",
+  "title": "Small charity",
+  "about": "Donations through Stripe, campaigns with goals, volunteer roles and impact reports for a small charity.",
+  "features": [
+    "Installs donations, form-alerts, subscriber-sync, share-buttons and popups, plus the omotenashi theme",
+    "Creates the content types and pages a small charity needs, with header and footer menus",
+    "Takes one-off and monthly gifts through Stripe checkout; card details never reach your site",
+    "Campaign pages with goals, volunteer roles and impact reports",
+    "Forms for volunteers and enquiries, with alerts to your team",
+    "Everything is shown on one review screen before you apply it"
+  ],
+  "repo": "https://github.com/Zen-Labs-Corp/hatamoto-first-party",
+  "commit": "3bd6ca9e231e6b4c565402f6637e2d08083dff98",
+  "subdir": "kits/charity",
+  "author": "Zen Labs",
+  "license": "Apache-2.0",
+  "archive_grant": true
+}
