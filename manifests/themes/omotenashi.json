@@ -1,0 +1,11 @@
+{
+  "name": "omotenashi",
+  "title": "Omotenashi",
+  "repo": "https://github.com/Zen-Labs-Corp/hatamoto-themes",
+  "commit": "05fff947b782839d37f38b8b7258cbcbd9831335",
+  "subdir": "themes/omotenashi",
+  "author": "Zen Labs",
+  "license": "Apache-2.0",
+  "archive_grant": true,
+  "homepage": "https://github.com/Zen-Labs-Corp/hatamoto-themes/tree/main/themes/omotenashi"
+}
