@@ -1,7 +1,7 @@
 {
   "name": "donations",
   "repo": "https://github.com/Zen-Labs-Corp/hatamoto-first-party",
-  "commit": "a6abd2c28b3ee0807e79832606978153b93f02cd",
+  "commit": "b51cffc929fc7cecd7c67d61df70e8c19d517f32",
   "subdir": "plugins/donations",
   "title": "Donations",
   "license": "Apache-2.0",
