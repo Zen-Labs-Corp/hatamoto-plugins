@@ -321,6 +321,19 @@ if [ -n "${HATAMOTO_BIN:-}" ]; then
   mk_kit_repo "$tmp/$zl/src-mystery" kits/community "$(kj community | jq -c '.mystery = 1')"
   remote_manifest community "$tmp/$zl/src-mystery" kits/community
   if rm_ok community >/dev/null 2>&1; then no "kit check rejects an unknown kit.json key"; else ok "kit check rejects an unknown kit.json key"; fi
+  # A kit with forms[] and requires ["kit.forms"] passes a core that knows kit.forms (HATAMOTO_BIN).
+  fkj() { kj "$1" | jq -c '.requires = ["kit.forms"] | .forms = [{slug:"enquiry",name:"Enquiry",fields:[{id:"f1",type:"text",name:"full_name",label:"Name"},{id:"f2",type:"email",name:"email",label:"Email"}]}]'; }
+  mk_kit_repo "$tmp/$zl/src-forms" kits/community "$(fkj community)"
+  remote_manifest community "$tmp/$zl/src-forms" kits/community
+  if rm_ok community >/dev/null 2>&1; then ok "kit check accepts a kit with forms and requires kit.forms"; else no "kit check accepts a kit with forms and requires kit.forms"; fi
+  # A core older than kit.forms (HATAMOTO_BIN_NO_KIT_FORMS, optional) refuses it, naming the key.
+  if [ -n "${HATAMOTO_BIN_NO_KIT_FORMS:-}" ]; then
+    if err=$(HATAMOTO_BIN=$HATAMOTO_BIN_NO_KIT_FORMS rm_ok community 2>&1 >/dev/null); then no "core without kit.forms refuses a kit with forms"
+    elif [[ $err == *forms* ]]; then ok "core without kit.forms refuses a kit with forms"
+    else no "core without kit.forms refuses a kit with forms: $err"; fi
+  else
+    echo "skip kit.forms refusal test: HATAMOTO_BIN_NO_KIT_FORMS not set"
+  fi
 else
   echo "skip kit check tests: HATAMOTO_BIN not set"
 fi
