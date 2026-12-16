@@ -1,0 +1,21 @@
+{
+  "name": "dealer",
+  "title": "Used-car dealer",
+  "about": "Stock search, a page for every car, test drive requests, finance with a representative example and part exchange, with every lead in one inbox.",
+  "features": [
+    "Installs the listings, reviews, form-alerts, crm-sync, share-buttons and appointments plugins and the hinata theme",
+    "Creates the stock pages: used cars, recently sold, finance, part exchange and sell your car",
+    "Creates test drive, servicing, reviews, contact and stock alert pages with their forms",
+    "Creates the trust pages: warranty, delivery, about, complaints and how we are paid",
+    "Creates privacy, cookies and terms pages for you to complete",
+    "Adds a header menu and a footer menu",
+    "Every lead lands in one inbox, with optional CRM sync",
+    "Everything is shown on one review screen before you apply it"
+  ],
+  "repo": "https://github.com/Zen-Labs-Corp/hatamoto-first-party",
+  "commit": "4053d3523d9349476d57d6563b000c8a66606469",
+  "subdir": "kits/dealer",
+  "author": "Zen Labs",
+  "license": "Apache-2.0",
+  "archive_grant": true
+}
