@@ -1,0 +1,21 @@
+{
+  "name": "jobs",
+  "title": "Jobs",
+  "about": "Turns this site into a niche job board: job pages, search, applications with CV, paid posting packages and job alerts.",
+  "features": [
+    "Installs the listings, form-alerts, subscriber-sync and share-buttons plugins and the hinata theme",
+    "Creates the Job and Company content types, with search by type, salary and posting date",
+    "Creates the Job application, Report a job and Contact forms; applications are kept 180 days",
+    "CVs reach the employer as links that expire after 7 days",
+    "Creates 16 pages plus a header and a footer menu",
+    "Job alerts by email, with confirmation and unsubscribe",
+    "Optional: hinata as the active theme",
+    "Everything is shown on one review screen before you apply it"
+  ],
+  "repo": "https://github.com/Zen-Labs-Corp/hatamoto-first-party",
+  "commit": "f8295c5c07e7c2d71d5f416b81e3ee7d2dda183d",
+  "subdir": "kits/jobs",
+  "author": "Zen Labs",
+  "license": "Apache-2.0",
+  "archive_grant": true
+}
