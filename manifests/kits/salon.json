@@ -1,0 +1,19 @@
+{
+  "name": "salon",
+  "title": "Salon and spa",
+  "about": "Service menu, team pages, online booking with deposits, and gift vouchers for a hair salon, barbershop, beauty salon or day spa.",
+  "features": [
+    "Installs service-booking, reviews, social-feeds, popups, form-alerts and subscriber-sync, plus the ikigai theme",
+    "Creates the Services and Team content types and the six booking pages the plugin serves",
+    "Adds 10 content pages, a header menu with a Book link and a footer menu",
+    "Online booking with deposits or a card on file, reminders and gift vouchers",
+    "Optional: popups site scripts, chosen by the owner",
+    "Everything is shown on one review screen before you apply it"
+  ],
+  "repo": "https://github.com/Zen-Labs-Corp/hatamoto-first-party",
+  "commit": "0edd95ecd33e18f6448cbd8e6ea39e1c2de3769c",
+  "subdir": "kits/salon",
+  "author": "Zen Labs",
+  "license": "Apache-2.0",
+  "archive_grant": true
+}
