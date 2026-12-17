@@ -1,7 +1,7 @@
 {
   "name": "service-booking",
   "repo": "https://github.com/Zen-Labs-Corp/hatamoto-first-party",
-  "commit": "735d06c6b067a9aea718831d6b78c9cb5aafe417",
+  "commit": "22c5324c6242612cb7673b0404ab0c8f75122b84",
   "subdir": "plugins/service-booking",
   "title": "Appointments",
   "license": "Apache-2.0",
