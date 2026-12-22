@@ -1,0 +1,21 @@
+{
+  "name": "tours",
+  "title": "Tour operator",
+  "about": "Tour pages, booking by date and time with card payments, online cancel and change, and a week board for your departures.",
+  "features": [
+    "Installs event-tickets, reviews, form-alerts and share-buttons, and the yuugen theme",
+    "Creates the Tours and Guides content types, with their lists at /tours and /guides",
+    "Creates 10 pages: home, private tours, reviews, about, FAQ, meeting points, contact and starter legal texts",
+    "Adds a header menu with a Book now link and a footer menu",
+    "Booking by date and time with card payments, online cancel and change",
+    "A week board for your departures",
+    "Optional: Home as the homepage and yuugen as the active theme",
+    "Everything is shown on one review screen before you apply it"
+  ],
+  "repo": "https://github.com/Zen-Labs-Corp/hatamoto-first-party",
+  "commit": "6af031a14d0391a9722fe0e5f7729cabc01e09de",
+  "subdir": "kits/tours",
+  "author": "Zen Labs",
+  "license": "Apache-2.0",
+  "archive_grant": true
+}
