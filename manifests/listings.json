@@ -1,11 +1,11 @@
 {
   "name": "listings",
   "repo": "https://github.com/Zen-Labs-Corp/hatamoto-first-party",
-  "commit": "a74ff54637c749cac7cca09edb351627f47109a9",
+  "commit": "de98eee0d850f0dba1925745ff3c226053d04287",
   "subdir": "plugins/listings",
   "title": "Listings",
   "license": "Apache-2.0",
-  "sdk": "^0.33",
+  "sdk": "^0.36",
   "archive_grant": true,
   "tier": "first-party"
 }
