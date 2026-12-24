@@ -1,7 +1,7 @@
 {
   "name": "event-tickets",
   "repo": "https://github.com/Zen-Labs-Corp/hatamoto-first-party",
-  "commit": "854ad715540b9de5b9ead5eb6d668608b02478f0",
+  "commit": "8e9fe6756adf944e24a01b7469b2c27428bcf0a5",
   "subdir": "plugins/event-tickets",
   "title": "Event tickets",
   "license": "Apache-2.0",
