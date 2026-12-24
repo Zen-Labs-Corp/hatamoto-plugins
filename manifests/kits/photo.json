@@ -1,0 +1,21 @@
+{
+  "name": "photo",
+  "title": "Photography studio",
+  "about": "Portfolio, investment, enquiries and private client galleries for wedding, portrait and commercial photographers.",
+  "features": [
+    "Installs client-gallery, appointments, payment-links, reviews, social-feeds, form-alerts, subscriber-sync, koi-no-yokan",
+    "Creates the Work, Packages and Galleries content types, with a page per story and per package",
+    "Adds the Check my date, Quote request, Contact and Newsletter forms",
+    "Creates 17 pages: portfolio, investment, process, about, reviews, journal, enquire, FAQ, licensing, terms and privacy",
+    "Adds a header menu, and a footer menu with Client galleries",
+    "Private client galleries with favourites and a pick list sent to the photographer",
+    "Optional: Home as the homepage and koi-no-yokan as the active theme",
+    "Everything is shown on one review screen before you apply it"
+  ],
+  "repo": "https://github.com/Zen-Labs-Corp/hatamoto-first-party",
+  "commit": "5d3899aed391d1875fa93fd697be3ac4906aa70f",
+  "subdir": "kits/photo",
+  "author": "Zen Labs",
+  "license": "Apache-2.0",
+  "archive_grant": true
+}
