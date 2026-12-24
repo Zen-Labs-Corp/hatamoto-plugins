@@ -1,7 +1,7 @@
 {
   "name": "client-gallery",
   "repo": "https://github.com/Zen-Labs-Corp/hatamoto-first-party",
-  "commit": "a4d3ab6bc0a160e909b8979bdee839328750056a",
+  "commit": "14eb32d1f53e745293296043bd976ae8b65c4388",
   "subdir": "plugins/client-gallery",
   "title": "Client galleries",
   "license": "Apache-2.0",
