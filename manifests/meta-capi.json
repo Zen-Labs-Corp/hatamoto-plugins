@@ -1,7 +1,7 @@
 {
   "name": "meta-capi",
   "repo": "https://github.com/Zen-Labs-Corp/hatamoto-first-party",
-  "commit": "37e35bd762d255e1b5ddcffb438afbb15b8b5f2f",
+  "commit": "d6359a0935f94f634bb97e68efde758aaa2fd473",
   "subdir": "plugins/meta-capi",
   "title": "Meta Conversions API",
   "about": "Sends a server-side Lead event to the Meta Conversions API for each form submission, as a backup for the browser pixel. Each event carries the submission id as its event id, so Meta counts a lead once when the pixel also reports it. Email, phone and name are normalised and SHA-256 hashed before they leave your site.\\nEnter your Pixel ID, a Conversions API access token and your site address in the plugin's Settings tab, then grant forms, settings, web requests, database and log under Plugins, then Permissions. Choose which forms to send, map the email, phone and name fields, and optionally require a consent field. A test event code lets you check delivery in Events Manager.\\nLimits: plugins never receive the visitor's IP address or browser details, so Meta matches on hashed email, phone and name only. Phone numbers need a country code. A failed delivery is logged and not retried. The delivery log keeps no field values and is cleared after 30 days.",
