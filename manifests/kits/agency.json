@@ -1,0 +1,21 @@
+{
+  "name": "agency",
+  "title": "Agency",
+  "about": "Case studies, services, a project brief with a discovery call, and careers, for a marketing, design or development agency.",
+  "features": [
+    "Installs appointments, form-alerts, crm-sync, subscriber-sync, reviews, share-buttons and the murasaki theme",
+    "Creates the Work, Services and Roles content types, with the lists at /work, /services and /careers",
+    "Adds Brief, Application, Contact and Newsletter forms",
+    "A project brief that leads on to booking a discovery call",
+    "Creates Home, About, Process, Careers, Contact and the legal pages with draft text",
+    "Adds a header menu with Start a project, and a footer menu",
+    "Roles are marked up as job postings for search engines",
+    "Everything is shown on one review screen before you apply it"
+  ],
+  "repo": "https://github.com/Zen-Labs-Corp/hatamoto-first-party",
+  "commit": "4a1bebba710dcfb0924d24a82f12737dd5319640",
+  "subdir": "kits/agency",
+  "author": "Zen Labs",
+  "license": "Apache-2.0",
+  "archive_grant": true
+}
