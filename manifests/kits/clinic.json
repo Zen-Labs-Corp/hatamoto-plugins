@@ -1,0 +1,20 @@
+{
+  "name": "clinic",
+  "title": "Private clinic",
+  "about": "Online booking with video appointments, encrypted pre-visit health forms, and treatment, condition and practitioner pages for a private clinic.",
+  "features": [
+    "Installs service-booking, patient-intake, reviews, form-alerts, subscriber-sync and popups, and the ikigai theme",
+    "Creates the Treatments, Practitioners, Conditions, Booking pages and Form pages content types",
+    "Creates 18 pages, a contact form, a header menu and a footer menu",
+    "Online booking with video appointments",
+    "Pre-visit health forms with encrypted answers and a reader list",
+    "Needs a Hatamoto release with the kit.forms feature",
+    "Everything is shown on one review screen before you apply it"
+  ],
+  "repo": "https://github.com/Zen-Labs-Corp/hatamoto-first-party",
+  "commit": "d78691ab57e79367ea53a804a287d1ad2984d20d",
+  "subdir": "kits/clinic",
+  "author": "Zen Labs",
+  "license": "Apache-2.0",
+  "archive_grant": true
+}
