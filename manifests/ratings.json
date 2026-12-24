@@ -1,11 +1,11 @@
 {
   "name": "ratings",
   "repo": "https://github.com/Zen-Labs-Corp/hatamoto-first-party",
-  "commit": "81f377f1011ad30ffdbbde44bedd499c1aed6a29",
+  "commit": "2691ca19c56ee979080be35a18f8ba0dd1d8af19",
   "subdir": "plugins/ratings",
   "title": "Star ratings",
   "license": "Apache-2.0",
-  "sdk": "^0.18",
+  "sdk": "^0.35",
   "archive_grant": true,
   "tier": "first-party"
 }
