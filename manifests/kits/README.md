@@ -70,7 +70,7 @@ commit, builds and signs `<name>.kit.hmp`.
 
 ## Validator and registry build
 
-The owner rule, the look-alike check and the name `default` are enforced by this
+Kit names on `LOOKALIKE_EXEMPT_KITS` in the validator (today `firm`) skip the look-alike check against reserved names only. The owner rule, the look-alike check and the name `default` are enforced by this
 validator only. The registry build enforces the remaining rules and gives the same
 verdicts (`tests/kits-core-parity.sh` compares them when a core checkout and a built
 CLI are at hand).

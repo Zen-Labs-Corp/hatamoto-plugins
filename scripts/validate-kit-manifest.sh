@@ -284,6 +284,10 @@ fi
 # <root>/manifests/kits/. Plugins and themes are not compared: a kit may share their names.
 # Same filters and message as scripts/validate-manifest.sh.
 dir=$(cd "$(dirname "$file")" && pwd)
+# Kit names exempt from the look-alike check against the RESERVED names (not against sibling
+# kits, and the exact reserved names stay refused). Add a name only on the owner's decision:
+#   firm  a law and accounting firm kit, one edit from the reserved plugin name "form".
+LOOKALIKE_EXEMPT_KITS=" firm "
 if has name && [[ $name =~ ^[a-z][a-z0-9-]{1,39}$ ]]; then
   nkey=$(lkey "$name")
   look() { # look <other name>
@@ -299,10 +303,12 @@ if has name && [[ $name =~ ^[a-z][a-z0-9-]{1,39}$ ]]; then
       look "$oname"
     done
   fi
-  for r in default webhooks hello gtm searchconsole; do look "$r"; done
-  while read -r r; do
-    if [[ $r =~ ^[a-z][a-z0-9-]{1,39}$ ]]; then look "$r"; fi
-  done <<<"$reserved_names"
+  if [[ $LOOKALIKE_EXEMPT_KITS != *" $name "* ]]; then
+    for r in default webhooks hello gtm searchconsole; do look "$r"; done
+    while read -r r; do
+      if [[ $r =~ ^[a-z][a-z0-9-]{1,39}$ ]]; then look "$r"; fi
+    done <<<"$reserved_names"
+  fi
 fi
 
 check_about_features
