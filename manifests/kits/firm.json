@@ -1,0 +1,21 @@
+{
+  "name": "firm",
+  "title": "Law and accounting firm",
+  "about": "Practice areas, people, insights and a consultation intake that books straight into your calendar, for a law, accounting or advisory firm.",
+  "features": [
+    "Installs the appointments plugin and the murasaki theme, plus review, popup, share and alert helpers",
+    "Creates the Services content type for practice areas, with a services archive",
+    "Creates the home, people, insights, fees, consultation and book pages",
+    "Creates the legal notice, complaints, privacy, cookies and accessibility pages",
+    "Adds the consultation intake form and the newsletter form",
+    "Adds the header and footer menus",
+    "Optional: Home as the homepage and murasaki as the active theme",
+    "Everything is shown on one review screen before you apply it"
+  ],
+  "repo": "https://github.com/Zen-Labs-Corp/hatamoto-first-party",
+  "commit": "c5f7f534115a50c9feb3d25667b9a4f2cc628564",
+  "subdir": "kits/firm",
+  "author": "Zen Labs",
+  "license": "Apache-2.0",
+  "archive_grant": true
+}
