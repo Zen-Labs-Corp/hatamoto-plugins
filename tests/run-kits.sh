@@ -232,6 +232,8 @@ la_kit "same name as a plugin and a theme" community ok "" community
 la_kit "one edit from a plugin and a theme" communitz ok "" community
 la_kit "one edit from a hardcoded reserved name" webhook 'looks like "webhooks"'
 la_kit "one edit from a policy reserved name" formz 'looks like "forms"'
+la_kit "allowlisted kit name one edit from a reserved name" firm ok
+la_kit "another one edit look-alike of form" fprm 'looks like "form"'
 la_kit "exact policy reserved name" forms 'is reserved'
 la_kit "unrelated name beside a sibling kit" starter ok community
 
