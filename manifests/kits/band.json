@@ -1,0 +1,21 @@
+{
+  "name": "band",
+  "title": "Band",
+  "about": "A band or solo artist site: releases with players and listen links, tour dates with ticket status, videos, a press kit, merch links and your own mailing list.",
+  "features": [
+    "Installs event calendar, members, payment links and 4 more plugins",
+    "Installs the koi-no-yokan theme",
+    "Creates home, music, tour, videos, store, press, about and links pages",
+    "Creates the contact page and the Booking enquiry form for promoters",
+    "Creates subscribe, sign in, welcome and account pages",
+    "Creates privacy, terms and email policy pages",
+    "Adds header and footer menus",
+    "Optional: Home as homepage, koi-no-yokan as active theme"
+  ],
+  "repo": "https://github.com/Zen-Labs-Corp/hatamoto-first-party",
+  "commit": "8a52d61a989d833e7ab5877d4513355a9a8e4917",
+  "subdir": "kits/band",
+  "author": "Zen Labs",
+  "license": "Apache-2.0",
+  "archive_grant": true
+}
