@@ -1,7 +1,7 @@
 {
   "name": "table-booking",
   "repo": "https://github.com/Zen-Labs-Corp/hatamoto-first-party",
-  "commit": "42b50d5b2c9b56a7de754ebbf70061aa85763ba1",
+  "commit": "c7a5703e82895c205881fd56aaed5d2552ad6c5f",
   "subdir": "plugins/table-booking",
   "title": "Table booking",
   "license": "Apache-2.0",
