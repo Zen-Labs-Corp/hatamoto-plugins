@@ -1,7 +1,7 @@
 {
   "name": "quotes",
   "repo": "https://github.com/Zen-Labs-Corp/hatamoto-first-party",
-  "commit": "b47508c9f0a415669a54d22f73ffc0bd71c50d9e",
+  "commit": "7cbcea646613427a3cef6c3d6b44fa660e29dfd2",
   "subdir": "plugins/quotes",
   "title": "Quotes",
   "license": "Apache-2.0",
