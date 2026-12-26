@@ -1,0 +1,21 @@
+{
+  "name": "association",
+  "title": "Membership association or trade body",
+  "about": "Membership dues by card or invoice, a member directory, events with tickets and a library that members sign in to read. Adds to your site and never removes what is already there.",
+  "features": [
+    "Installs six plugins, among them members, event-calendar and event-tickets, plus the kazahana theme",
+    "Creates a Resources content type, with the archive at /resources",
+    "Dues by card or invoice, renewal reminders and a member directory with opt-in listings",
+    "Events with tickets, and files that only signed-in members can open",
+    "Creates 15 pages, including Home, Membership, Directory, Events and Resources",
+    "Adds a header menu and a footer menu",
+    "Turn off free sign-up in the members settings if only paying members should count",
+    "Everything is shown on one review screen before you apply it"
+  ],
+  "repo": "https://github.com/Zen-Labs-Corp/hatamoto-first-party",
+  "commit": "1aad23b49787a91b187283e3f04afc7fb5a60f36",
+  "subdir": "kits/association",
+  "author": "Zen Labs",
+  "license": "Apache-2.0",
+  "archive_grant": true
+}
