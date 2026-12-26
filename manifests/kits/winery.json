@@ -1,0 +1,21 @@
+{
+  "name": "winery",
+  "title": "Winery, brewery or distillery",
+  "about": "Tastings and tours, a shop with delivery and pickup, a club that bills and ships, events and an age check at the door.",
+  "features": [
+    "Installs eight plugins, among them table-booking, cart and members, plus the itadakimasu theme",
+    "Creates the Products, Experience, Private space and Menu content types",
+    "Tastings and tours booked and paid online, gift cards and private event enquiries",
+    "A shop with delivery and pickup, and a club that bills on a schedule",
+    "Creates 32 pages, including Home, Visit, Tastings, Shop, Club, Events, Trade, FAQ and legal pages",
+    "Adds a header menu and a footer menu, with an age check at the door",
+    "Selling alcohol needs your own licences, permits and excise registration",
+    "Everything is shown on one review screen before you apply it"
+  ],
+  "repo": "https://github.com/Zen-Labs-Corp/hatamoto-first-party",
+  "commit": "963c533acbd0ed9a66850d3b84ed20f6b42d7f48",
+  "subdir": "kits/winery",
+  "author": "Zen Labs",
+  "license": "Apache-2.0",
+  "archive_grant": true
+}
