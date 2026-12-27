@@ -1,0 +1,18 @@
+{
+  "name": "podcast",
+  "title": "Podcast",
+  "about": "Episode pages with a player and transcripts, guest pages, a podcast feed for every app, and listener support with a private feed for supporters.",
+  "features": [
+    "Installs the members, payment-links and share-buttons plugins and the kazahana theme",
+    "Creates the episode and guest content types and the podcast pages, including Listen and Support",
+    "Adds the Be a guest and sponsor enquiry forms",
+    "Supporter plans, one-off tips and a private feed for paying members",
+    "Everything is shown on one review screen before you apply it"
+  ],
+  "repo": "https://github.com/Zen-Labs-Corp/hatamoto-first-party",
+  "commit": "7759aa95889a4a9f1f34ac9c98561ece9fc1d567",
+  "subdir": "kits/podcast",
+  "author": "Zen Labs",
+  "license": "Apache-2.0",
+  "archive_grant": true
+}
