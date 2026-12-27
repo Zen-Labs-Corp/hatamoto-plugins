@@ -1,0 +1,21 @@
+{
+  "name": "club",
+  "title": "Sports club",
+  "about": "An amateur sports club or league: teams, fixtures, results and tables, membership with season fees and households, training sessions with booking, events and sponsors.",
+  "features": [
+    "Installs members, class-booking, fixtures, event-calendar, event-tickets, payment-links and more, plus kasumi",
+    "Creates the Teams, Venues, Sessions, Coaches, Matches and Booking pages content types",
+    "Fixtures, results and league tables, with the last results on the home page",
+    "Membership with season fees, family and per-person tiers, and sealed medical notes",
+    "Training timetable with booking, prices and a page for newcomers",
+    "Sponsors, events with tickets, news, committee, safeguarding and policy pages",
+    "Adds a header menu and a footer menu, with Home as the homepage and kasumi as the active theme",
+    "Everything is shown on one review screen before you apply it"
+  ],
+  "repo": "https://github.com/Zen-Labs-Corp/hatamoto-first-party",
+  "commit": "f3547a54fb0ef10a5198f5f9ad0b798d2b95c79b",
+  "subdir": "kits/club",
+  "author": "Zen Labs",
+  "license": "Apache-2.0",
+  "archive_grant": true
+}
