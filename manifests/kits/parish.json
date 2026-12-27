@@ -1,0 +1,20 @@
+{
+  "name": "parish",
+  "title": "Place of worship",
+  "about": "Service times, sermons and a podcast, events, groups and giving for a church, mosque, synagogue or temple.",
+  "features": [
+    "Installs seven plugins for events, tickets, members, giving, newsletters, popups and sharing, plus the omotenashi theme",
+    "Creates Sermons, Sermon series, Groups and Notices, with pages for service times, prayer, life events and about",
+    "Forms for planning a visit, joining a group, prayer requests and life event enquiries",
+    "Online giving through Stripe; card details never reach your site",
+    "Member sign-in and an optional members-only feed",
+    "The header button reads Give",
+    "Everything is shown on one review screen before you apply it"
+  ],
+  "repo": "https://github.com/Zen-Labs-Corp/hatamoto-first-party",
+  "commit": "3aa230acd575bbd0f661137b69c72d4ce8a7b282",
+  "subdir": "kits/parish",
+  "author": "Zen Labs",
+  "license": "Apache-2.0",
+  "archive_grant": true
+}
