@@ -13,7 +13,7 @@
     "Needs Hatamoto v1.5.1, members 0.1.4 and kazahana 1.3.0 or newer; one review screen first"
   ],
   "repo": "https://github.com/Zen-Labs-Corp/hatamoto-first-party",
-  "commit": "f4a514b303f41d6042626d5d37a89cf64219c03c",
+  "commit": "41fa9d01886b1fd235144786cd821a30f21c77b6",
   "subdir": "kits/publisher",
   "author": "Zen Labs",
   "license": "Apache-2.0",
