@@ -1,7 +1,7 @@
 {
   "name": "agenda",
   "repo": "https://github.com/Zen-Labs-Corp/hatamoto-first-party",
-  "commit": "77c212b1fea6269f090a48ae80773e98ead733f1",
+  "commit": "b41fe76d2da3cb13c40b68613a11f36f0c630530",
   "subdir": "plugins/agenda",
   "title": "Agenda",
   "license": "Apache-2.0",
